@@ -1,0 +1,28 @@
+{
+	"$schema": "http://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"type": "string",
+			"metadata": "Data Factory name",
+			"defaultValue": "adf-careSync-1998"
+		}
+	},
+	"variables": {
+		"factoryId": "[concat('Microsoft.DataFactory/factories/', parameters('factoryName'))]"
+	},
+	"resources": [
+		{
+			"name": "[concat(parameters('factoryName'), '/userAssignedManagedIdenetity')]",
+			"type": "Microsoft.DataFactory/factories/credentials",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"type": "ManagedIdentity",
+				"typeProperties": {
+					"resourceId": "/subscriptions/32418307-9024-4187-a695-d7f085f42762/resourceGroups/rs_careSync/providers/Microsoft.ManagedIdentity/userAssignedIdentities/user_assigned_managed_identity_for_resources"
+				}
+			},
+			"dependsOn": []
+		}
+	]
+}
