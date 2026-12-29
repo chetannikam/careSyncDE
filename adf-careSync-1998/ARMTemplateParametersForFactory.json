@@ -4,6 +4,9 @@
 	"parameters": {
 		"factoryName": {
 			"value": "adf-careSync-1998"
+		},
+		"LS_adlsgen2_properties_typeProperties_url": {
+			"value": "https://caresyncstorageaccount98.dfs.core.windows.net/"
 		}
 	}
 }

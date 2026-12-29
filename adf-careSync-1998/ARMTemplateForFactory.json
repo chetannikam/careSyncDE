@@ -6,6 +6,10 @@
 			"type": "string",
 			"metadata": "Data Factory name",
 			"defaultValue": "adf-careSync-1998"
+		},
+		"LS_adlsgen2_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://caresyncstorageaccount98.dfs.core.windows.net/"
 		}
 	},
 	"variables": {
@@ -23,6 +27,25 @@
 				}
 			},
 			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/LS_adlsgen2')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureBlobFS",
+				"typeProperties": {
+					"url": "[parameters('LS_adlsgen2_properties_typeProperties_url')]",
+					"credential": {
+						"referenceName": "userAssignedManagedIdenetity",
+						"type": "CredentialReference"
+					}
+				}
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/credentials/userAssignedManagedIdenetity')]"
+			]
 		}
 	]
 }
