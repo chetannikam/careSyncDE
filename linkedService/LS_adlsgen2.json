@@ -1,0 +1,14 @@
+{
+	"name": "LS_adlsgen2",
+	"properties": {
+		"annotations": [],
+		"type": "AzureBlobFS",
+		"typeProperties": {
+			"url": "https://caresyncstorageaccount98.dfs.core.windows.net/",
+			"credential": {
+				"referenceName": "userAssignedManagedIdenetity",
+				"type": "CredentialReference"
+			}
+		}
+	}
+}
