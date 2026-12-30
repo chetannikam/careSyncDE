@@ -14,6 +14,18 @@
 		"LS_careSyncKV_properties_typeProperties_baseUrl": {
 			"type": "string",
 			"defaultValue": "https://caresynckeyvaultt98.vault.azure.net/"
+		},
+		"LS_Postgress_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "ep-dark-bird-bso9sbkk-pooler.c-7.ap-southeast-1.aws.neon.tech"
+		},
+		"LS_Postgress_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "neondb"
+		},
+		"LS_Postgress_properties_typeProperties_username": {
+			"type": "string",
+			"defaultValue": "neondb_owner"
 		}
 	},
 	"variables": {
@@ -40,6 +52,19 @@
 			]
 		},
 		{
+			"name": "[concat(parameters('factoryName'), '/LS_careSyncKV')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureKeyVault",
+				"typeProperties": {
+					"baseUrl": "[parameters('LS_careSyncKV_properties_typeProperties_baseUrl')]"
+				}
+			},
+			"dependsOn": []
+		},
+		{
 			"name": "[concat(parameters('factoryName'), '/userAssignedManagedIdenetity')]",
 			"type": "Microsoft.DataFactory/factories/credentials",
 			"apiVersion": "2018-06-01",
@@ -52,17 +77,32 @@
 			"dependsOn": []
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/LS_careSyncKV')]",
+			"name": "[concat(parameters('factoryName'), '/LS_Postgress')]",
 			"type": "Microsoft.DataFactory/factories/linkedServices",
 			"apiVersion": "2018-06-01",
 			"properties": {
 				"annotations": [],
-				"type": "AzureKeyVault",
+				"type": "PostgreSqlV2",
 				"typeProperties": {
-					"baseUrl": "[parameters('LS_careSyncKV_properties_typeProperties_baseUrl')]"
+					"server": "[parameters('LS_Postgress_properties_typeProperties_server')]",
+					"port": 5432,
+					"database": "[parameters('LS_Postgress_properties_typeProperties_database')]",
+					"username": "[parameters('LS_Postgress_properties_typeProperties_username')]",
+					"password": {
+						"type": "AzureKeyVaultSecret",
+						"store": {
+							"referenceName": "LS_careSyncKV",
+							"type": "LinkedServiceReference"
+						},
+						"secretName": "postgresspsw"
+					},
+					"sslMode": 2,
+					"authenticationType": "Basic"
 				}
 			},
-			"dependsOn": []
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/linkedServices/LS_careSyncKV')]"
+			]
 		}
 	]
 }

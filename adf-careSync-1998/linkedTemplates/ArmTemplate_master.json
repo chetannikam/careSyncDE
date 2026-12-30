@@ -15,6 +15,18 @@
 			"type": "string",
 			"defaultValue": "https://caresynckeyvaultt98.vault.azure.net/"
 		},
+		"LS_Postgress_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "ep-dark-bird-bso9sbkk-pooler.c-7.ap-southeast-1.aws.neon.tech"
+		},
+		"LS_Postgress_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "neondb"
+		},
+		"LS_Postgress_properties_typeProperties_username": {
+			"type": "string",
+			"defaultValue": "neondb_owner"
+		},
 		"containerUri": {
 			"type": "string",
 			"metadata": "URI to storage account containing linked ARM templates"
@@ -47,6 +59,15 @@
 					},
 					"LS_adlsgen2_properties_typeProperties_url": {
 						"value": "[parameters('LS_adlsgen2_properties_typeProperties_url')]"
+					},
+					"LS_Postgress_properties_typeProperties_server": {
+						"value": "[parameters('LS_Postgress_properties_typeProperties_server')]"
+					},
+					"LS_Postgress_properties_typeProperties_database": {
+						"value": "[parameters('LS_Postgress_properties_typeProperties_database')]"
+					},
+					"LS_Postgress_properties_typeProperties_username": {
+						"value": "[parameters('LS_Postgress_properties_typeProperties_username')]"
 					}
 				}
 			},

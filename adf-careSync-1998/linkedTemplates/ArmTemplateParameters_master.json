@@ -11,6 +11,15 @@
 		"LS_careSyncKV_properties_typeProperties_baseUrl": {
 			"value": "https://caresynckeyvaultt98.vault.azure.net/"
 		},
+		"LS_Postgress_properties_typeProperties_server": {
+			"value": "ep-dark-bird-bso9sbkk-pooler.c-7.ap-southeast-1.aws.neon.tech"
+		},
+		"LS_Postgress_properties_typeProperties_database": {
+			"value": "neondb"
+		},
+		"LS_Postgress_properties_typeProperties_username": {
+			"value": "neondb_owner"
+		},
 		"containerUri": {
 			"value": ""
 		},
