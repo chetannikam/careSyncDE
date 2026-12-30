@@ -7,6 +7,10 @@
 			"metadata": "Data Factory name",
 			"defaultValue": "adf-careSync-1998"
 		},
+		"LS_careSyncKV_properties_typeProperties_baseUrl": {
+			"type": "string",
+			"defaultValue": "https://caresynckeyvaultt98.vault.azure.net/"
+		},
 		"LS_adlsgen2_properties_typeProperties_url": {
 			"type": "string",
 			"defaultValue": "https://caresyncstorageaccount98.dfs.core.windows.net/"
@@ -24,6 +28,19 @@
 				"type": "ManagedIdentity",
 				"typeProperties": {
 					"resourceId": "/subscriptions/32418307-9024-4187-a695-d7f085f42762/resourceGroups/rs_careSync/providers/Microsoft.ManagedIdentity/userAssignedIdentities/user_assigned_managed_identity_for_resources"
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/LS_careSyncKV')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureKeyVault",
+				"typeProperties": {
+					"baseUrl": "[parameters('LS_careSyncKV_properties_typeProperties_baseUrl')]"
 				}
 			},
 			"dependsOn": []

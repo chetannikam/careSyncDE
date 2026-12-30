@@ -7,6 +7,9 @@
 		},
 		"LS_adlsgen2_properties_typeProperties_url": {
 			"value": "https://caresyncstorageaccount98.dfs.core.windows.net/"
+		},
+		"LS_careSyncKV_properties_typeProperties_baseUrl": {
+			"value": "https://caresynckeyvaultt98.vault.azure.net/"
 		}
 	}
 }
